@@ -34,7 +34,7 @@ export default function OgImage() {
             textTransform: 'uppercase',
           }}
         >
-          Built on Saple.ai
+          Clinic software · Patient records
         </div>
         <div
           style={{
@@ -66,7 +66,7 @@ export default function OgImage() {
             color: 'rgba(255,255,255,0.3)',
           }}
         >
-          {siteConfig.url}
+          {siteConfig.url.replace('https://', '')}
         </div>
       </div>
     ),

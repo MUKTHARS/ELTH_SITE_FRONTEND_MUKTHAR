@@ -7,8 +7,8 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default:   'border-transparent bg-elth-teal text-white',
-        teal:      'border-transparent bg-elth-teal-bg text-elth-teal',
+        default:   'border-transparent bg-elth-teal text-elth-dark',
+        teal:      'border-transparent bg-elth-teal-bg text-elth-teal-text',
         purple:    'border-transparent bg-elth-purple-bg text-elth-purple',
         blue:      'border-transparent bg-elth-blue-bg text-elth-blue',
         amber:     'border-transparent bg-elth-amber-bg text-elth-amber',

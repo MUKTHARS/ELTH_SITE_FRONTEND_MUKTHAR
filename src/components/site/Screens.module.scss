@@ -1,0 +1,253 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as *;
+
+// Drawn product screens. All sizes are in em so the small variant scales
+// the whole screen by changing one font-size.
+
+.window {
+  width: 100%;
+  max-width: 520px;
+  font-size: 14px;
+  background: $white;
+  border: 1px solid rgba($elth-dark, 0.12);
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xl;
+  overflow: hidden;
+  color: $text-primary;
+  text-align: left;
+
+  @include respond-to(sm) { font-size: 13px; }
+}
+
+.small {
+  font-size: 11px;
+  box-shadow: $shadow-md;
+  border-radius: $radius-md;
+
+  @include respond-to(md) { font-size: 13px; }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.75em 1.1em;
+  background: $elth-dark;
+  color: $white;
+}
+
+.app { font-weight: $font-bold; font-size: 1em; }
+
+.clinic {
+  font-size: 0.85em;
+  color: rgba($white, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.body {
+  padding: 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+}
+
+.patient {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+
+.avatar {
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: $radius-full;
+  background: $elth-teal-bg;
+  color: $elth-teal-text;
+  font-weight: $font-bold;
+  font-size: 0.9em;
+  @include flex-center;
+  flex-shrink: 0;
+}
+
+.name { font-weight: $font-semibold; }
+.meta { font-size: 0.85em; color: $text-secondary; }
+
+.label {
+  margin-top: 0.5em;
+  font-size: 0.75em;
+  font-weight: $font-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $text-secondary;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.5em 0.7em;
+  border-radius: 0.5em;
+  background: $elth-bg-light;
+  font-size: 0.92em;
+}
+
+.right { color: $text-secondary; text-align: right; }
+
+.high { background: #FDECEC; .right { color: #9B1C1C; font-weight: $font-semibold; } }
+.ok   { background: #EAF6EF; .right { color: #1E6B3A; } }
+.muted { background: transparent; border: 1px dashed $elth-border; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  padding: 0.7em;
+  border: 1px solid $elth-border;
+  border-radius: 0.7em;
+}
+
+.search {
+  padding: 0.65em 0.9em;
+  border: 1.5px solid $elth-teal-text;
+  border-radius: 0.6em;
+  font-weight: $font-medium;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0 0 0 1em;
+  border-left: 2px solid $elth-border;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  font-size: 0.9em;
+  color: $text-secondary;
+
+  b { color: $text-primary; margin-right: 0.4em; }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+
+  span {
+    padding: 0.3em 0.7em;
+    border-radius: $radius-full;
+    background: $elth-bg-light;
+    border: 1px solid $elth-border;
+    font-size: 0.82em;
+    color: $text-secondary;
+  }
+}
+
+.chipOn {
+  background: $elth-dark !important;
+  color: $white !important;
+  border-color: $elth-dark !important;
+}
+
+.listening {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: $font-medium;
+  color: $text-secondary;
+}
+
+.dot {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: $radius-full;
+  background: #D93636;
+}
+
+.actionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.4em;
+}
+
+.draft { font-size: 0.85em; color: $text-secondary; }
+
+.btn {
+  padding: 0.45em 0.9em;
+  border-radius: $radius-full;
+  background: $elth-dark;
+  color: $white;
+  font-size: 0.85em;
+  font-weight: $font-semibold;
+  white-space: nowrap;
+}
+
+.drop {
+  padding: 1.2em;
+  border: 1.5px dashed $elth-teal-text;
+  border-radius: 0.7em;
+  text-align: center;
+  color: $text-secondary;
+  background: $elth-teal-bg;
+}
+
+.followRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.6em 0.7em;
+  border: 1px solid $elth-border;
+  border-radius: 0.6em;
+  font-size: 0.92em;
+}
+
+// ─── Phone ──────────────────────────────────────────────────────────────────
+.phone {
+  width: 100%;
+  max-width: 300px;
+  font-size: 13px;
+  padding: 0.7em;
+  background: $elth-dark;
+  border-radius: 2.6em;
+  box-shadow: $shadow-xl;
+  color: $text-primary;
+  text-align: left;
+}
+
+.phone.small { max-width: 220px; font-size: 10px; }
+
+.phoneScreen {
+  background: $white;
+  border-radius: 2em;
+  padding: 1.4em 1em 1.6em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.phoneTop {
+  display: flex;
+  justify-content: center;
+  color: $elth-teal-text;
+}
+
+.hello {
+  font-size: 1.35em;
+  font-weight: $font-bold;
+}
+
+// ─── Real screenshot ────────────────────────────────────────────────────────
+.shot {
+  width: 100%;
+  max-width: 560px;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-xl;
+  border: 1px solid rgba($elth-dark, 0.12);
+}
+
+.shotImg { width: 100%; height: auto; display: block; }

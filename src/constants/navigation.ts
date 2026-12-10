@@ -1,51 +1,45 @@
 import type { NavItem, FooterGroup } from '@/types'
 import { ROUTES } from './routes'
 
+// Main navigation, as set in the brief. Hospitals and groups is linked from
+// Pricing and the footer, not from here.
 export const NAV_ITEMS: NavItem[] = [
-  {
-    label: 'Products',
-    href: '#',
-    children: [
-      { label: 'For Doctors',   href: ROUTES.FOR_DOCTORS },
-      { label: 'For Hospitals', href: ROUTES.FOR_HOSPITALS },
-      { label: 'For Patients',  href: ROUTES.FOR_PATIENTS },
-    ],
-  },
+  { label: 'For clinics',  href: ROUTES.CLINICS },
+  { label: 'For patients', href: ROUTES.PATIENTS },
   { label: 'Pricing',      href: ROUTES.PRICING },
-  // { label: 'Case Studies', href: ROUTES.CASE_STUDIES },
+  { label: 'Trust',        href: ROUTES.TRUST },
   { label: 'About',        href: ROUTES.ABOUT },
 ]
 
 export const NAV_CTA = {
-  label: 'Request Demo',
+  label: 'Book a demo',
   href:  ROUTES.CONTACT,
 }
 
 export const FOOTER_GROUPS: FooterGroup[] = [
   {
-    title: 'Products',
+    title: 'Product',
     links: [
-      { label: 'For Doctors',   href: ROUTES.FOR_DOCTORS },
-      { label: 'For Hospitals', href: ROUTES.FOR_HOSPITALS },
-      { label: 'For Patients',  href: ROUTES.FOR_PATIENTS },
-      { label: 'Pricing',       href: ROUTES.PRICING },
-      // { label: 'Case Studies',  href: ROUTES.CASE_STUDIES },
+      { label: 'For clinics',          href: ROUTES.CLINICS },
+      { label: 'For patients',         href: ROUTES.PATIENTS },
+      { label: 'Hospitals and groups', href: ROUTES.GROUPS },
+      { label: 'Pricing',              href: ROUTES.PRICING },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'About',            href: ROUTES.ABOUT },
-      { label: 'Trust & Security', href: ROUTES.TRUST },
-      { label: 'Contact',          href: ROUTES.CONTACT },
+      { label: 'About',   href: ROUTES.ABOUT },
+      { label: 'Trust',   href: ROUTES.TRUST },
+      { label: 'Contact', href: ROUTES.CONTACT },
     ],
   },
   {
     title: 'Legal',
     links: [
-      { label: 'Privacy Policy',    href: ROUTES.PRIVACY },
-      { label: 'Terms of Service',  href: ROUTES.TERMS },
-      { label: 'Data Processing',   href: ROUTES.DATA },
+      { label: 'Privacy policy',            href: ROUTES.PRIVACY },
+      { label: 'Terms',                     href: ROUTES.TERMS },
+      { label: 'Data processing agreement', href: ROUTES.DATA_PROCESSING },
     ],
   },
 ]

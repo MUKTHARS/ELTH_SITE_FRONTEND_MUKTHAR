@@ -17,19 +17,15 @@ export default function PrivacySection() {
           <span className={styles.eyebrow}>Legal</span>
           <h1 className={styles.heading}>Privacy Policy</h1>
           <p className={styles.sub}>
-            This Privacy Policy applies to the Elth mobile application and the Saple AI website, both owned and operated by Monobot Agentic Automations LLP.
+            This Privacy Policy applies to the MyElth mobile application and the Saple AI website, both owned and operated by Monobot Agentic Automations LLP.
           </p>
         </div>
 
         <div className={styles.list}>
-          {PRIVACY_SECTIONS.map((sec, i) => (
+          {PRIVACY_SECTIONS.map((sec) => (
             <motion.div
               key={sec.title}
               className={styles.card}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.3) }}
-              viewport={{ once: true }}
             >
               <h2 className={styles.cardTitle}>{sec.title}</h2>
               <p className={styles.cardBody}>{sec.body}</p>

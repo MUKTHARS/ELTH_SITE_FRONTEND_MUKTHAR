@@ -1,7 +1,7 @@
 export const TERMS_SECTIONS = [
   {
     title: 'Introduction',
-    body: `These Terms of Service ("Terms") govern access to and use of the Saple AI website, the Elth mobile application, and all related services (collectively, the "Services"), owned and operated by Monobot Agentic Automations LLP ("Saple AI", "We", "Our", "Us").
+    body: `These Terms of Service ("Terms") govern access to and use of the Saple AI website, the MyElth mobile application, and all related services (collectively, the "Services"), owned and operated by Monobot Agentic Automations LLP ("Saple AI", "We", "Our", "Us").
 
 By accessing or using the Services, You agree to be bound by these Terms. If You are using the Services on behalf of a hospital, clinic, or other organisation, You represent that You have the authority to bind that organisation to these Terms.
 

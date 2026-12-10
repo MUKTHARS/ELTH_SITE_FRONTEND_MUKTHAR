@@ -13,6 +13,7 @@ const config: Config = {
     extend: {
       colors: {
         'elth-teal':    '#00CECB',
+        'elth-teal-text': '#007C7A', // readable teal for text on light backgrounds
         'elth-purple':  '#3F4657',
         'elth-blue':    '#55607A',
         'elth-amber':   '#C07A1F',
