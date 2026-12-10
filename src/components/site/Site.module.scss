@@ -360,7 +360,7 @@ $rowTint: #f4f7f7;
   strong { display: block; color: $text-primary; font-weight: $font-semibold; font-size: $text-base; margin-bottom: 2px; }
 
   @include respond-to(md) {
-    padding: $space-3 0;
+    padding: $space-4 $space-5;
     & + & { border-left: 0; border-top: 1px solid $line; }
   }
 }
