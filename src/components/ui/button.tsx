@@ -8,12 +8,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:   'bg-elth-teal text-white hover:bg-elth-teal/90',
-        outline:   'border border-elth-teal text-elth-teal bg-transparent hover:bg-elth-teal hover:text-white',
+        default:   'bg-elth-teal-text text-white hover:bg-elth-teal-text/90',
+        outline:   'border border-elth-teal-text text-elth-teal-text bg-transparent hover:bg-elth-teal hover:text-elth-dark',
         ghost:     'hover:bg-accent hover:text-accent-foreground',
         secondary: 'bg-elth-bg-warm text-elth-dark hover:bg-elth-bg-warm/80',
         dark:      'bg-white/10 text-white border border-white/20 hover:bg-white/20',
-        link:      'text-elth-teal underline-offset-4 hover:underline',
+        link:      'text-elth-teal-text underline-offset-4 hover:underline',
       },
       size: {
         default: 'h-10 px-5 py-2',

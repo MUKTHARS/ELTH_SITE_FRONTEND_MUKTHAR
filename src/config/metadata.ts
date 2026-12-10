@@ -1,48 +1,40 @@
 import type { Metadata } from 'next'
 import { siteConfig } from './site'
 
+const SEO_TITLE = `${siteConfig.name} — Clinic software and patient records for Ayurveda and allopathy`
+
+// The social preview image comes from src/app/opengraph-image.tsx.
 export const defaultMetadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: SEO_TITLE,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
   keywords: [
-    'AI healthcare platform',
-    'clinical AI India',
-    'hospital AI software',
+    'clinic software',
+    'Ayurveda clinic software',
+    'patient records app',
+    'clinic management software India',
+    'EMR for small clinics',
+    'NAMASTE ICD-11 coding',
     'AI clinical scribe',
-    'lab report interpreter',
-    'healthcare SaaS India',
-    'white label health AI',
     'Saple AI',
-    'Saple.ai',
   ],
-  authors: [{ name: 'Saple AI', url: siteConfig.url }],
-  creator: 'Saple AI',
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
   openGraph: {
     type: 'website',
     locale: 'en_IN',
     url: siteConfig.url,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: SEO_TITLE,
     description: siteConfig.description,
     siteName: siteConfig.name,
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} — ${siteConfig.tagline}`,
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: SEO_TITLE,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
-    creator: siteConfig.twitterHandle,
   },
   robots: {
     index: true,

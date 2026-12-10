@@ -1,0 +1,137 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as *;
+
+.layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: $space-12;
+  align-items: start;
+
+  @include respond-to(lg) { grid-template-columns: 1fr; gap: $space-8; }
+}
+
+// contact details as a small panel of rows, like a product screen
+.aside {
+  display: flex;
+  flex-direction: column;
+  background: $white;
+  border: 1px solid rgba($elth-dark, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  font-size: $text-base;
+  color: $text-primary;
+
+  > * { padding: $space-4 $space-5; }
+  > * + * { border-top: 1px solid rgba($elth-dark, 0.1); }
+
+  a { color: $elth-teal-text; font-weight: $font-semibold; }
+}
+
+.form {
+  position: relative;
+  background: $white;
+  border: 1px solid rgba($elth-dark, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba($elth-dark, 0.04), 0 12px 32px -18px rgba($elth-dark, 0.18);
+  padding: $space-8;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: $space-8;
+    right: $space-8;
+    top: 0;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: $elth-teal;
+  }
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  @include respond-to(sm) { padding: $space-5; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  label {
+    font-size: 12px;
+    font-weight: $font-semibold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5d6068;
+  }
+
+  // 16px inputs stop phones zooming in on focus.
+  input, select, textarea { font-size: $text-base; }
+}
+
+.optional {
+  font-weight: $font-normal;
+  color: $text-secondary;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.prefix {
+  padding: 0 $space-3;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  border: 1px solid $elth-border;
+  border-radius: 6px;
+  background: $elth-bg-light;
+  color: $text-secondary;
+}
+
+.select,
+.textarea {
+  width: 100%;
+  border: 1px solid $elth-border;
+  border-radius: 6px;
+  background: $white;
+  padding: $space-2 $space-3;
+  color: $text-primary;
+
+  &:focus-visible {
+    outline: 2px solid $elth-teal-text;
+    outline-offset: 2px;
+  }
+}
+
+.select { height: 40px; }
+.textarea { resize: vertical; }
+
+.small {
+  font-size: $text-sm;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.notice {
+  font-size: $text-sm;
+  color: $text-primary;
+  background: $elth-teal-bg;
+  padding: $space-3 $space-4;
+  border-radius: $radius-sm;
+  margin: 0;
+
+  a { color: $elth-teal-text; font-weight: $font-medium; }
+}
+
+.done {
+  @include card-base;
+  padding: $space-8;
+
+  h2 { font-size: $text-2xl; font-weight: $font-semibold; margin-bottom: $space-2; }
+  p { color: $text-secondary; }
+}

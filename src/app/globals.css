@@ -40,6 +40,12 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     overflow-x: hidden;
+    overflow-x: clip; /* clip, not hidden, so position: sticky keeps working */
+  }
+
+  /* the MyElth story page smooths scrolling with Lenis, which needs this off */
+  html.lenis {
+    scroll-behavior: auto;
   }
 
   body {
@@ -51,6 +57,7 @@
     -moz-osx-font-smoothing: grayscale;
     line-height: 1.5;
     overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100vh;
   }
 

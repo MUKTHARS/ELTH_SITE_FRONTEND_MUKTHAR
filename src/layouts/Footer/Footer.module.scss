@@ -39,7 +39,7 @@
 
 .built {
   font-size: $text-xs;
-  color: rgba($white, 0.4);
+  color: rgba($white, 0.6);
 }
 
 .link {
@@ -56,7 +56,7 @@
 }
 
 .badge {
-  font-size: 10px;
+  font-size: $text-xs;
   font-weight: $font-medium;
   color: rgba($white, 0.5);
   border: 1px solid rgba($white, 0.15);
@@ -117,5 +117,5 @@
 
 .copy {
   font-size: $text-xs;
-  color: rgba($white, 0.35);
+  color: rgba($white, 0.6);
 }

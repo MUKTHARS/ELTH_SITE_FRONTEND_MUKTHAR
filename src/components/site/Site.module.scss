@@ -1,0 +1,766 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as *;
+
+// Shared styles for the page building blocks in src/components/site.
+// The look follows two things: the site's original design (warm off-white
+// hero with a fine crosshatch, heavy headlines, near-square buttons, a full
+// teal closing band) and the product screens themselves (crisp white panels,
+// small-caps grey labels, tinted rows, chips, a dark header bar).
+// No scroll-triggered animation anywhere: every block is visible on load.
+
+$paper:   #fbfaf7;              // the original hero's warm off-white
+$line:    rgba($elth-dark, 0.1);
+$label:   #5d6068;              // small-caps labels: 6.3:1 on white
+$rowTint: #f4f7f7;
+
+@mixin small-caps {
+  font-size: 12px;
+  font-weight: $font-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $label;
+}
+
+@mixin panel {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba($elth-dark, 0.04), 0 12px 32px -18px rgba($elth-dark, 0.18);
+}
+
+// crosshatch from the original hero, faded out towards the edges
+@mixin crosshatch($alpha: 0.07) {
+  background-image:
+    repeating-linear-gradient(45deg, rgba($elth-dark, $alpha) 0, rgba($elth-dark, $alpha) 1px, transparent 1px, transparent 9px),
+    repeating-linear-gradient(-45deg, rgba($elth-dark, $alpha) 0, rgba($elth-dark, $alpha) 1px, transparent 1px, transparent 9px);
+}
+
+// ─── Buttons ────────────────────────────────────────────────────────────────
+.btn {
+  border-radius: 4px !important;
+  font-weight: $font-semibold !important;
+  letter-spacing: -0.005em;
+}
+
+// ─── Chips and labels ───────────────────────────────────────────────────────
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 5px 12px 5px 10px;
+  border: 1px solid $line;
+  border-radius: $radius-full;
+  background: $white;
+  @include small-caps;
+  color: $text-primary;
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: $radius-full;
+    background: $elth-teal;
+    box-shadow: 0 0 0 3px rgba($elth-teal, 0.18);
+  }
+}
+
+.eyebrow {
+  @include small-caps;
+  color: $elth-teal-text;
+}
+
+// ─── Page hero ──────────────────────────────────────────────────────────────
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 148px 0 $space-20;
+  background: $paper;
+  border-bottom: 1px solid $line;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    @include crosshatch(0.08);
+    -webkit-mask-image: radial-gradient(ellipse 95% 80% at 50% 0%, black 35%, transparent 90%);
+    mask-image: radial-gradient(ellipse 95% 80% at 50% 0%, black 35%, transparent 90%);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(360px 320px at 90% 0%, rgba($elth-teal-bg, 0.95), transparent 70%),
+      radial-gradient(300px 280px at 4% 40%, rgba($elth-purple-bg, 0.9), transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+  }
+
+  @include respond-to(lg) { padding: 124px 0 $space-16; }
+  @include respond-to(md) { padding: 108px 0 $space-12; }
+}
+
+.heroInner {
+  @include container;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: $space-12;
+  align-items: center;
+
+  @include respond-to(lg) { grid-template-columns: 1fr; gap: $space-10; }
+}
+
+.heroInnerSolo {
+  @include container;
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  min-width: 0;
+}
+
+.heroInnerSolo .heroCopy { align-items: center; }
+
+.heroTitle {
+  font-family: $font-display;
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: $text-primary;
+}
+
+.heroSub {
+  @include body-lg;
+  color: $text-secondary;
+  max-width: 540px;
+  line-height: $leading-relaxed;
+
+  @include respond-to(sm) { font-size: $text-base; }
+}
+
+.heroInnerSolo .heroSub { max-width: 640px; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  margin-top: $space-2;
+
+  @include respond-to(xs) {
+    flex-direction: column;
+    align-items: stretch;
+
+    > * { width: 100%; }
+  }
+}
+
+.heroInnerSolo .actions { justify-content: center; }
+
+// the hero's small print, styled as status chips
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noteItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: $radius-full;
+  background: rgba($white, 0.8);
+  border: 1px solid $line;
+  font-size: $text-sm;
+  color: $text-secondary;
+
+  svg { color: $elth-teal-text; flex-shrink: 0; }
+}
+
+.heroInnerSolo .note { justify-content: center; }
+
+.heroVisual {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+// A product screen sits on a tinted, crosshatched stage, like a print on a mount
+.stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: 22px;
+  background: linear-gradient(160deg, $elth-teal-bg, #f3f6f8 70%);
+  border: 1px solid rgba($elth-teal-text, 0.12);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    @include crosshatch(0.05);
+    -webkit-mask-image: linear-gradient(135deg, black, transparent 70%);
+    mask-image: linear-gradient(135deg, black, transparent 70%);
+    pointer-events: none;
+  }
+
+  > * { position: relative; }
+}
+
+// ─── Section block ──────────────────────────────────────────────────────────
+.block {
+  @include section-padding;
+}
+
+.blockTint {
+  background: $paper;
+  border-top: 1px solid $line;
+  border-bottom: 1px solid $line;
+}
+
+.blockInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+
+  @include respond-to(md) { gap: $space-8; }
+}
+
+.blockNarrow { max-width: 820px; }
+
+.blockHeader {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  max-width: 720px;
+}
+
+.blockTitle {
+  font-family: $font-display;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: $text-primary;
+}
+
+.blockIntro {
+  @include body-lg;
+  color: $text-secondary;
+
+  @include respond-to(sm) { font-size: $text-base; }
+}
+
+// ─── Cards: white panels with a numbered small-caps label ───────────────────
+.cards {
+  display: grid;
+  gap: $space-5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to(md) { grid-template-columns: 1fr !important; }
+}
+
+.card {
+  @include panel;
+  position: relative;
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: $space-6;
+    right: $space-6;
+    top: 0;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: $elth-teal;
+    opacity: 0.85;
+  }
+
+  @include respond-to(sm) {
+    padding: $space-5;
+    &::before { left: $space-5; right: $space-5; }
+  }
+}
+
+.cardIndex {
+  font-family: $font-mono;
+  font-size: 12px;
+  font-weight: $font-medium;
+  color: $label;
+  margin-bottom: $space-2;
+}
+
+.cardTitle {
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  color: $text-primary;
+  line-height: $leading-snug;
+  letter-spacing: -0.01em;
+}
+
+.cardBody {
+  @include body-base;
+  color: $text-secondary;
+}
+
+// ─── Proof strip: a status panel ────────────────────────────────────────────
+.proof {
+  background: $white;
+  padding: $space-8 0;
+  border-bottom: 1px solid $line;
+}
+
+.proofList {
+  @include container;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.proofItem {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: $space-3 $space-5;
+  font-size: $text-sm;
+  color: $text-secondary;
+  line-height: $leading-snug;
+
+  & + & { border-left: 1px solid $line; }
+
+  strong { display: block; color: $text-primary; font-weight: $font-semibold; font-size: $text-base; margin-bottom: 2px; }
+
+  @include respond-to(md) {
+    padding: $space-4 $space-5;
+    & + & { border-left: 0; border-top: 1px solid $line; }
+  }
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: $radius-full;
+  background: $elth-teal;
+  box-shadow: 0 0 0 3px rgba($elth-teal, 0.18);
+}
+
+// ─── Screen rows (screen on one side, copy on the other) ────────────────────
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: $space-20;
+
+  @include respond-to(md) { gap: $space-12; }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: $space-12;
+  align-items: center;
+
+  @include respond-to(lg) { grid-template-columns: 1fr; gap: $space-6; }
+}
+
+.rowFlip { grid-template-columns: 1.1fr 0.9fr; }
+.rowFlip .rowCopy { order: 2; }
+
+@include respond-to(lg) {
+  .rowFlip { grid-template-columns: 1fr; }
+  .rowFlip .rowCopy { order: 0; }
+}
+
+.rowCopy {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  max-width: 460px;
+}
+
+.rowTitle {
+  font-family: $font-display;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: $text-primary;
+}
+
+.rowBody {
+  @include body-lg;
+  color: $text-secondary;
+
+  @include respond-to(sm) { font-size: $text-base; }
+}
+
+.rowScreen {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+// ─── Numbered steps ─────────────────────────────────────────────────────────
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: $space-4;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 1440px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @include respond-to(md) { grid-template-columns: 1fr; }
+}
+
+.step {
+  @include panel;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-5;
+}
+
+.stepNum {
+  @include small-caps;
+  color: $elth-teal-text;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $line;
+  }
+}
+
+.stepTitle {
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  color: $text-primary;
+  letter-spacing: -0.01em;
+}
+
+.stepBody {
+  font-size: $text-sm;
+  line-height: $leading-relaxed;
+  color: $text-secondary;
+}
+
+.stepScreen {
+  margin-top: auto;
+  padding-top: $space-3;
+}
+
+// ─── Two-column split (copy + screen) ───────────────────────────────────────
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-12;
+  align-items: center;
+
+  @include respond-to(lg) { grid-template-columns: 1fr; gap: $space-8; }
+}
+
+.splitCopy {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.bodyText {
+  @include body-lg;
+  color: $text-secondary;
+
+  @include respond-to(sm) { font-size: $text-base; }
+}
+
+// points as tinted rows, like the rows in a product screen
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.point {
+  display: flex;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  border-radius: 10px;
+  background: $rowTint;
+  @include body-base;
+  color: $text-secondary;
+
+  strong { color: $text-primary; font-weight: $font-semibold; }
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+    border-radius: $radius-full;
+    background: $elth-teal-bg;
+    color: $elth-teal-text;
+  }
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-weight: $font-semibold;
+  color: $elth-teal-text;
+  text-decoration: none;
+  width: fit-content;
+  border-bottom: 1px solid rgba($elth-teal-text, 0.35);
+  padding-bottom: 2px;
+
+  svg { transition: transform 0.2s ease; }
+
+  &:hover {
+    border-bottom-color: $elth-teal-text;
+    svg { transform: translateX(3px); }
+  }
+}
+
+// ─── FAQ: one panel, rows divided by hairlines ──────────────────────────────
+.faq {
+  @include panel;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.faqItem {
+  padding: $space-5 $space-6;
+
+  & + & { border-top: 1px solid $line; }
+
+  @include respond-to(sm) { padding: $space-4 $space-5; }
+}
+
+.faqQ {
+  font-size: $text-base;
+  font-weight: $font-bold;
+  color: $text-primary;
+  margin-bottom: $space-1;
+}
+
+.faqA {
+  @include body-base;
+  color: $text-secondary;
+  margin: 0;
+}
+
+// ─── Closing call to action: the original full-width teal band ─────────────
+.cta {
+  position: relative;
+  overflow: hidden;
+  background: $elth-teal;
+  padding: $space-16 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba($white, 0.12) 0, rgba($white, 0.12) 1px, transparent 1px, transparent 9px),
+      repeating-linear-gradient(-45deg, rgba($white, 0.12) 0, rgba($white, 0.12) 1px, transparent 1px, transparent 9px);
+    -webkit-mask-image: linear-gradient(90deg, transparent 40%, black);
+    mask-image: linear-gradient(90deg, transparent 40%, black);
+    pointer-events: none;
+  }
+
+  @include respond-to(md) { padding: $space-12 0; }
+}
+
+.ctaInner {
+  @include container;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-10;
+
+  @include respond-to(lg) { flex-direction: column; align-items: flex-start; gap: $space-6; }
+}
+
+.ctaCopy {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  max-width: 620px;
+}
+
+.ctaSide {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+// concentric rings from the original band, behind the buttons
+.rings {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  width: 220px;
+  height: 220px;
+  translate: 0 -50%;
+  border-radius: $radius-full;
+  border: 1px solid rgba($white, 0.45);
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 22px;
+    border-radius: inherit;
+    border: 1px solid rgba($white, 0.3);
+  }
+
+  @include respond-to(lg) { display: none; }
+}
+
+.ctaSide .actions { position: relative; margin-top: 0; }
+
+.ctaTitle {
+  font-family: $font-display;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: $elth-dark;   // dark ink on the teal: 8.5:1
+}
+
+.ctaBody {
+  @include body-lg;
+  color: $elth-dark;
+
+  @include respond-to(sm) { font-size: $text-base; }
+}
+
+// Outline button on the teal band: dark ink, not teal.
+.ctaOutline {
+  border-color: $elth-dark !important;
+  color: $elth-dark !important;
+  background: transparent !important;
+
+  &:hover { background: rgba($black, 0.06) !important; }
+}
+
+.quote {
+  margin: $space-3 0 0;
+  padding-left: $space-4;
+  border-left: 2px solid $elth-dark;
+  font-size: $text-lg;
+  color: $elth-dark;
+
+  footer { font-size: $text-sm; margin-top: $space-2; }
+}
+
+// ─── Small print ────────────────────────────────────────────────────────────
+.smallPrint {
+  @include container;
+  padding-top: $space-8;
+  padding-bottom: $space-8;
+  font-size: $text-sm;
+  color: $text-secondary;
+  text-align: center;
+}
+
+// ─── Store buttons ──────────────────────────────────────────────────────────
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  height: 48px;
+  padding: 0 $space-5;
+  border-radius: 4px;
+  background: $black;
+  color: $white;
+  text-decoration: none;
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+
+  &:hover { background: rgba($black, 0.85); }
+}
+
+// ─── Plain prose (about, trust) ─────────────────────────────────────────────
+.prose {
+  @include panel;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.proseItem {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-6;
+
+  & + & { border-top: 1px solid $line; }
+
+  h2, h3 {
+    @include small-caps;
+    color: $elth-teal-text;
+  }
+
+  p {
+    @include body-lg;
+    color: $text-primary;
+    margin: 0;
+
+    @include respond-to(sm) { font-size: $text-base; }
+  }
+
+  a { color: $elth-teal-text; font-weight: $font-medium; }
+
+  @include respond-to(sm) { padding: $space-5; }
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3 $space-6;
+}

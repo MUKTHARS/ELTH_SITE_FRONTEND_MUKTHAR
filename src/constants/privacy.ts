@@ -1,7 +1,7 @@
 export const PRIVACY_SECTIONS = [
   {
     title: 'Introduction',
-    body: `Monobot Agentic Automations LLP ("We", "Our", or "Saple AI") owns and operates the Elth mobile application ("App") and is committed to protecting the privacy and security of personal data belonging to and/or shared by users of the App including healthcare providers and patients ("User", "You", or "Your").
+    body: `Monobot Agentic Automations LLP ("We", "Our", or "Saple AI") owns and operates the MyElth mobile application ("App") and is committed to protecting the privacy and security of personal data belonging to and/or shared by users of the App including healthcare providers and patients ("User", "You", or "Your").
 
 This Privacy Policy describes the types of personal data we collect, how we use and protect it, how long we store it, with whom we share it, and the rights you can exercise regarding our use of your personal data.
 

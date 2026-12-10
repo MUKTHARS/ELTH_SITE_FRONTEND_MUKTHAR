@@ -8,14 +8,13 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <span className={styles.logo}>Saple AI</span>
+          <span className={styles.logo}>{siteConfig.name}</span>
           <p className={styles.tagline}>{siteConfig.tagline}</p>
-          <p className={styles.built}>Built on <a href="https://saple.ai" className={styles.link}>Saple.ai</a></p>
-          <div className={styles.badges}>
-            {['ABDM', 'DPDPA',].map(b => (
-              <span key={b} className={styles.badge}>{b}</span>
-            ))}
-          </div>
+          <p className={styles.built}>
+            {siteConfig.company} · {siteConfig.city}
+            <br />
+            <a href={`mailto:${siteConfig.email}`} className={styles.link}>{siteConfig.email}</a>
+          </p>
         </div>
 
         <div className={styles.groups}>
@@ -35,8 +34,7 @@ export default function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <p className={styles.copy}>© {new Date().getFullYear()} Saple AI. All rights reserved.</p>
-        <p className={styles.copy}>Making healthcare intelligent, accessible, and human.</p>
+        <p className={styles.copy}>© {new Date().getFullYear()} {siteConfig.company}. All rights reserved.</p>
       </div>
     </footer>
   )

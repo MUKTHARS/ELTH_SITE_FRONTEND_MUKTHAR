@@ -5,6 +5,7 @@
 $elth-teal:       #00CECB; // primary accent (green-blue) — buttons/links/active states only
 $elth-teal-light: #3DE0DC; // lighter/brighter shade of the accent, for hover & dark-section states
 $elth-teal-bg:    #E6FBFA; // lightest tint of the accent, replaces the old lavender wash
+$elth-teal-text:  #007C7A; // darker shade of the accent for text on light grounds (5:1 on white)
 
 $elth-purple:       #3F4657; // neutral slate — secondary tag/icon color (NOT coral)
 $elth-purple-light: #5B6478;
@@ -33,7 +34,7 @@ $black:           #000000;
 
 $text-primary:    #1F2229; // ink
 $text-secondary:  #62626C; // ink-soft
-$text-tertiary:   #97979F;
+$text-tertiary:   #6B6B74; // darkened from #97979F for readable contrast (5.3:1 on white)
 $text-inverse:    #FFFFFF;
 
 // ─── Typography ───────────────────────────────────────────────────────────────
