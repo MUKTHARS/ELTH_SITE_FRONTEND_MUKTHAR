@@ -9,7 +9,7 @@
   width: 44px;
   height: 44px;
   border-radius: $radius-full;
-  background: $elth-teal;
+  background: #3719CA;
   color: $white;
   border: none;
   display: flex;
@@ -22,7 +22,7 @@
   pointer-events: none;
   transition: opacity $transition-base, transform $transition-base, background $transition-fast;
 
-  &:hover { background: $elth-teal-light; }
+  &:hover { background: #4A2EE0; }
 
   @include respond-to(sm) {
     right: $space-4;

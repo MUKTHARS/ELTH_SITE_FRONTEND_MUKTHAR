@@ -32,7 +32,7 @@ export default function PricingTable() {
               <td />
               {PLANS.map(p => (
                 <td key={p.name}>
-                  <Button asChild size="lg" className="w-full bg-black hover:bg-black/90">
+                  <Button asChild size="lg" className="w-full rounded-full bg-[#3719CA] font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#4A2EE0]">
                     <Link href={p.cta.href}>{p.cta.label}</Link>
                   </Button>
                 </td>
@@ -55,7 +55,7 @@ export default function PricingTable() {
                 </div>
               ))}
             </dl>
-            <Button asChild size="lg" className="w-full bg-black hover:bg-black/90">
+            <Button asChild size="lg" className="w-full rounded-full bg-[#3719CA] font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#4A2EE0]">
               <Link href={p.cta.href}>{p.cta.label}</Link>
             </Button>
           </div>

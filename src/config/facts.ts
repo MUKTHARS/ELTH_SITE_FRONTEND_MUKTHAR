@@ -39,7 +39,8 @@ export const FACTS = {
   groupOnsiteOnboarding: false,         // true shows "On-site" for the Group plan
 
   // Contact details.
-  email: 'hello@saple.ai',
+  // Public contact email. While null, no email address is shown anywhere.
+  email: null as string | null,             // e.g. 'hello@saple.ai'
   securityEmail: null as string | null,       // e.g. 'security@saple.ai'; falls back to email
   securityReplyTime: null as string | null,   // e.g. 'two working days'
   whatsappNumber: null as string | null,      // e.g. '+91 90000 00000'

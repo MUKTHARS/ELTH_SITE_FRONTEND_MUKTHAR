@@ -4,8 +4,8 @@ import { ROUTES } from './routes'
 // Main navigation, as set in the brief. Hospitals and groups is linked from
 // Pricing and the footer, not from here.
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'For clinics',  href: ROUTES.CLINICS },
-  { label: 'For patients', href: ROUTES.PATIENTS },
+  { label: 'ElthDoc for clinics',  href: ROUTES.CLINICS },
+  { label: 'MyElth for patients',  href: ROUTES.PATIENTS },
   { label: 'Pricing',      href: ROUTES.PRICING },
   { label: 'Trust',        href: ROUTES.TRUST },
   { label: 'About',        href: ROUTES.ABOUT },
@@ -20,9 +20,9 @@ export const FOOTER_GROUPS: FooterGroup[] = [
   {
     title: 'Product',
     links: [
-      { label: 'For clinics',          href: ROUTES.CLINICS },
-      { label: 'For patients',         href: ROUTES.PATIENTS },
-      { label: 'Hospitals and groups', href: ROUTES.GROUPS },
+      { label: 'ElthDoc for clinics',              href: ROUTES.CLINICS },
+      { label: 'MyElth for patients',              href: ROUTES.PATIENTS },
+      { label: 'ElthDoc for hospitals and groups', href: ROUTES.GROUPS },
       { label: 'Pricing',              href: ROUTES.PRICING },
     ],
   },

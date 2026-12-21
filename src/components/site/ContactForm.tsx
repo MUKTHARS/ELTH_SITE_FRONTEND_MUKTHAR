@@ -64,7 +64,7 @@ export default function ContactForm() {
       form.message && `\n${form.message}`,
     ].filter(Boolean).join('\n')
     const subject = `Saple: ${form.youAre} — ${form.organisation}`
-    window.location.href = `mailto:${FACTS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:${FACTS.email ?? ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setStatus('mailto')
   }
 
@@ -123,7 +123,7 @@ export default function ContactForm() {
         <textarea id="cf-message" name="message" rows={4} className={styles.textarea} value={form.message} onChange={set} />
       </div>
 
-      <Button type="submit" size="lg" disabled={status === 'sending'} className="bg-black hover:bg-black/90">
+      <Button type="submit" size="lg" disabled={status === 'sending'} className="rounded-full bg-[#3719CA] font-semibold uppercase tracking-[0.06em] text-white hover:bg-[#4A2EE0]">
         {status === 'sending' ? 'Sending…' : 'Send'}
       </Button>
 
@@ -131,14 +131,14 @@ export default function ContactForm() {
 
       {status === 'mailto' && (
         <p className={styles.notice} role="status">
-          Your email app should open with your message ready to send. If it doesn&apos;t, write to us at{' '}
-          <a href={`mailto:${FACTS.email}`}>{FACTS.email}</a>.
+          Your email app should open with your message ready to send.
+          {FACTS.email && <> If it doesn&apos;t, write to us at <a href={`mailto:${FACTS.email}`}>{FACTS.email}</a>.</>}
         </p>
       )}
       {status === 'error' && (
         <p className={styles.notice} role="alert">
-          Something went wrong and your message was not sent. Please write to us at{' '}
-          <a href={`mailto:${FACTS.email}`}>{FACTS.email}</a>.
+          Something went wrong and your message was not sent.
+          {FACTS.email && <> Please write to us at <a href={`mailto:${FACTS.email}`}>{FACTS.email}</a>.</>}
         </p>
       )}
     </form>

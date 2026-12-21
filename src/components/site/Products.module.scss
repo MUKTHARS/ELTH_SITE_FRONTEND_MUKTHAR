@@ -1,0 +1,363 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as *;
+
+// Styles for the two-product story blocks (products.tsx). Same tokens and
+// panel look as Site.module.scss so the new sections sit in with the rest.
+
+$paper:   #fbfaf7;
+$line:    rgba($elth-dark, 0.1);
+$label:   #5d6068;
+$rowTint: #f4f7f7;
+
+@mixin small-caps {
+  font-size: 12px;
+  font-weight: $font-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $label;
+}
+
+@mixin panel {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba($elth-dark, 0.04), 0 12px 32px -18px rgba($elth-dark, 0.18);
+}
+
+// ─── Product tags ───────────────────────────────────────────────────────────
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: $radius-full;
+  font-size: 11px;
+  font-weight: $font-semibold;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.tagDoc   { background: $elth-teal-bg;   color: $elth-teal-text; border-color: rgba($elth-teal-text, 0.2); }
+.tagMy    { background: $elth-purple-bg; color: $elth-purple;    border-color: rgba($elth-purple, 0.2); }
+.tagFlow  { background: $white;          color: $text-primary;   border-color: $line; }
+.tagSaple { background: $elth-dark;      color: $white; }
+
+// ─── Two products around one record ─────────────────────────────────────────
+.pairWrap {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, 0.55fr) 1fr;
+  gap: $space-5;
+  align-items: stretch;
+
+  @include respond-to(lg) { grid-template-columns: 1fr; }
+}
+
+.product {
+  @include panel;
+  position: relative;
+  overflow: hidden;
+  padding: $space-8;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+  }
+
+  @include respond-to(sm) { padding: $space-6; }
+}
+
+.productDoc::before { background: $elth-teal; }
+.productMy::before  { background: $elth-purple; }
+
+.audience { @include small-caps; }
+
+.productName {
+  font-family: $font-display;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: $text-primary;
+}
+
+.productLine {
+  @include body-lg;
+  font-weight: $font-semibold;
+  color: $elth-teal-text;
+
+  .productMy & { color: $elth-purple; }
+
+  @include respond-to(sm) { font-size: $text-base; }
+}
+
+.productPoints {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin: $space-2 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    border-radius: 10px;
+    background: $rowTint;
+    @include body-base;
+    color: $text-secondary;
+  }
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+    border-radius: $radius-full;
+    background: $elth-teal-bg;
+    color: $elth-teal-text;
+  }
+}
+
+.productMy .productPoints svg {
+  background: $elth-purple-bg;
+  color: $elth-purple;
+}
+
+.productLink { margin-top: auto; padding-top: $space-3; }
+
+// the shared record between the two cards
+.flow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: $space-4;
+  text-align: center;
+
+  @include respond-to(lg) { padding: $space-2 0; }
+}
+
+.flowArrow {
+  font-size: $text-sm;
+  line-height: $leading-snug;
+  color: $text-secondary;
+
+  b {
+    display: inline-block;
+    font-size: $text-lg;
+    color: $elth-teal-text;
+
+    // on one column the cards stack, so the arrows point down and up
+    @include respond-to(lg) { transform: rotate(90deg); }
+  }
+}
+
+.flowCentre {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-4 $space-5;
+  border-radius: 14px;
+  background: $elth-dark;
+  color: $white;
+  font-weight: $font-bold;
+  font-size: $text-sm;
+  letter-spacing: -0.005em;
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: $radius-full;
+    background: $elth-teal;
+    box-shadow: 0 0 0 4px rgba($elth-teal, 0.25);
+  }
+}
+
+.by {
+  @include small-caps;
+  text-align: center;
+}
+
+// ─── Pillars ────────────────────────────────────────────────────────────────
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to(lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include respond-to(md) { grid-template-columns: 1fr; }
+}
+
+.pillar {
+  @include panel;
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  @include respond-to(sm) { padding: $space-5; }
+}
+
+.pillarHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-bottom: $space-2;
+}
+
+.pillarIndex {
+  font-family: $font-mono;
+  font-size: 12px;
+  font-weight: $font-medium;
+  color: $label;
+}
+
+.pillarTitle {
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  color: $text-primary;
+  line-height: $leading-snug;
+  letter-spacing: -0.01em;
+}
+
+.pillarBody {
+  @include body-base;
+  color: $text-secondary;
+}
+
+// ─── Journey timeline ───────────────────────────────────────────────────────
+.journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: $space-4;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // the line the dots sit on
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 7px;
+    height: 2px;
+    background: linear-gradient(90deg, $elth-teal, $elth-purple);
+    opacity: 0.35;
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: 1fr;
+    padding-left: $space-8;
+
+    &::before {
+      left: 7px;
+      right: auto;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      height: auto;
+      background: linear-gradient(180deg, $elth-teal, $elth-purple);
+    }
+  }
+}
+
+.journeyStep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding-top: $space-8;
+
+  @include respond-to(lg) { padding-top: 0; }
+}
+
+.journeyDot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: $radius-full;
+  background: $white;
+  border: 3px solid $elth-teal;
+
+  @include respond-to(lg) { left: calc(-1 * #{$space-8}); top: 4px; }
+}
+
+.journeyMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-2;
+}
+
+.journeyWhen {
+  @include small-caps;
+  color: $elth-teal-text;
+}
+
+.journeyTitle {
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  color: $text-primary;
+  line-height: $leading-snug;
+  letter-spacing: -0.01em;
+}
+
+.journeyBody {
+  font-size: $text-sm;
+  line-height: $leading-relaxed;
+  color: $text-secondary;
+}
+
+// ─── Closing brand line ─────────────────────────────────────────────────────
+.closing {
+  padding: $space-16 0;
+  background: $paper;
+  border-top: 1px solid $line;
+
+  @include respond-to(md) { padding: $space-12 0; }
+}
+
+.closingInner {
+  @include container;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+  text-align: center;
+}
+
+.closingLine {
+  font-family: $font-display;
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: $text-primary;
+}
+
+.closingBy { @include small-caps; }

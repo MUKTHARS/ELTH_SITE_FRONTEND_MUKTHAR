@@ -1,0 +1,84 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as *;
+
+$lineDark: rgba($white, 0.1);
+// Halo theme
+$night: #02021E;
+$muted: #9A9AA5;
+$peri:  #A9B8FF;
+
+.footer {
+  background: $night;
+  color: rgba($white, 0.6);
+  padding: 88px 0 28px;
+  font-size: 14px;
+}
+
+.inner { @include container; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid $lineDark;
+
+  @include respond-to(lg) { grid-template-columns: 1fr 1fr; }
+  @include respond-to(sm) { grid-template-columns: 1fr; gap: 32px; }
+}
+
+.brand {
+  p { margin: 14px 0; max-width: 300px; line-height: 1.6; }
+  span { font-size: 13px; line-height: 1.7; }
+
+  @include respond-to(lg) { grid-column: 1 / -1; }
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: $white;
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+
+  svg { flex-shrink: 0; }
+}
+
+.mail { color: $peri; text-decoration: none; &:hover { text-decoration: underline; } }
+
+.groupTitle {
+  color: $muted;
+  font-size: 12.5px;
+  font-weight: $font-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: $font-medium;
+
+  a { color: rgba($white, 0.92); text-decoration: none; transition: color 0.2s ease; &:hover { color: $peri; } }
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  // room for the floating scroll-to-top button
+  padding-right: 72px;
+  font-size: 13px;
+}
+
+.closing { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: $peri; }

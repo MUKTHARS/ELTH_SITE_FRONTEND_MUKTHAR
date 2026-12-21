@@ -32,7 +32,7 @@
 .logo {
   font-size: $text-lg;
   font-weight: $font-bold;
-  color: $elth-teal;
+  color: #3719CA;
 }
 
 .closeBtn {
@@ -66,7 +66,7 @@
   text-decoration: none;
   transition: background $transition-fast;
 
-  &:hover { background: $elth-bg-warm; color: $elth-teal; }
+  &:hover { background: $elth-bg-warm; color: #3719CA; }
 }
 
 .subLink {
@@ -78,7 +78,7 @@
   text-decoration: none;
   transition: background $transition-fast;
 
-  &:hover { background: $elth-teal-bg; color: $elth-teal; }
+  &:hover { background: #ECEAFB; color: #3719CA; }
 }
 
 .cta {
