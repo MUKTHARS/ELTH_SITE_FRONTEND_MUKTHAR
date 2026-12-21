@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { FACTS, type ScreenKey } from '@config/facts'
+import { HALO_BLUR } from '@/content/haloBlur'
 import s from './Screens.module.scss'
 
 // One product screen, by slot. When the team adds a real screenshot for the
@@ -19,6 +20,20 @@ const LABELS: Record<ScreenKey, string> = {
   groupsAdmin:  'Saple admin view across clinic sites',
 }
 
+// Full app-window illustrations, in the same style as the homepage chart.
+// Synthetic patients only. A real screenshot in FACTS.screenshots wins.
+const ART: Partial<Record<ScreenKey, { src: string; w: number; h: number; phone?: boolean }>> = {
+  lookup:       { src: '/images/halo/screen-lookup.webp',       w: 1440, h: 849 },
+  chart:        { src: '/images/halo/screen-chart.webp',        w: 1440, h: 849 },
+  scribe:       { src: '/images/halo/screen-scribe.webp',       w: 1440, h: 849 },
+  prescription: { src: '/images/halo/screen-prescription.webp', w: 1440, h: 849 },
+  reports:      { src: '/images/halo/screen-reports.webp',      w: 1440, h: 849 },
+  followup:     { src: '/images/halo/screen-followup.webp',     w: 1440, h: 849 },
+  ayurveda:     { src: '/images/halo/screen-ayurveda.webp',     w: 1440, h: 849 },
+  groupsAdmin:  { src: '/images/halo/screen-admin.webp',        w: 1440, h: 849 },
+  myelthHome:   { src: '/images/halo/ui-myelth.webp',           w: 780,  h: 1688, phone: true },
+}
+
 export default function ProductScreen({ screen, size = 'large' }: { screen: ScreenKey; size?: 'large' | 'small' }) {
   const shot = FACTS.screenshots[screen]
   const label = LABELS[screen]
@@ -27,6 +42,15 @@ export default function ProductScreen({ screen, size = 'large' }: { screen: Scre
     return (
       <div className={`${s.shot} ${size === 'small' ? s.small : ''}`}>
         <Image src={shot} alt={label} width={1200} height={800} sizes="(max-width: 1024px) 100vw, 50vw" className={s.shotImg} />
+      </div>
+    )
+  }
+
+  const art = ART[screen]
+  if (art) {
+    return (
+      <div className={`${s.art} ${art.phone ? s.artPhone : ''} ${size === 'small' ? s.small : ''}`}>
+        <Image src={art.src} alt={label} width={art.w} height={art.h} sizes="(max-width: 1024px) 100vw, 640px" className={s.shotImg} placeholder="blur" blurDataURL={HALO_BLUR[art.src]} />
       </div>
     )
   }

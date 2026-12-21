@@ -2,7 +2,11 @@
 const nextConfig = {
   images: {
     domains: [],
-    formats: ['image/avif', 'image/webp'],
+    // WebP only: AVIF takes 5-10 s per image to encode on the first request,
+    // which left the product screens blank while they were being converted.
+    formats: ['image/webp'],
+    // Converted images are kept for a year instead of 60 seconds.
+    minimumCacheTTL: 31536000,
   },
   sassOptions: {
     includePaths: ['./src/styles'],

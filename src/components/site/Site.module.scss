@@ -8,8 +8,17 @@
 // small-caps grey labels, tinted rows, chips, a dark header bar).
 // No scroll-triggered animation anywhere: every block is visible on load.
 
-$paper:   #fbfaf7;              // the original hero's warm off-white
-$line:    rgba($elth-dark, 0.1);
+// Halo theme (halo-lab.com): night navy, violet actions, electric blue, day grey.
+$night:  #02021E;
+$deep:   #0B1E6E;
+$blue:   #1E4FD8;
+$violet: #3719CA;
+$violetHover: #4A2EE0;
+$peri:   #A9B8FF;
+$lav:    #ECEAFB;
+$day:    #F5F5F7;
+$paper:  $day;                  // tinted blocks use Halo's day grey
+$line:    rgba($night, 0.1);
 $label:   #5d6068;              // small-caps labels: 6.3:1 on white
 $rowTint: #f4f7f7;
 
@@ -25,21 +34,40 @@ $rowTint: #f4f7f7;
   background: $white;
   border: 1px solid $line;
   border-radius: 16px;
-  box-shadow: 0 1px 2px rgba($elth-dark, 0.04), 0 12px 32px -18px rgba($elth-dark, 0.18);
+  box-shadow: 0 1px 2px rgba($night, 0.04), 0 12px 32px -18px rgba($night, 0.18);
 }
 
 // crosshatch from the original hero, faded out towards the edges
 @mixin crosshatch($alpha: 0.07) {
   background-image:
-    repeating-linear-gradient(45deg, rgba($elth-dark, $alpha) 0, rgba($elth-dark, $alpha) 1px, transparent 1px, transparent 9px),
-    repeating-linear-gradient(-45deg, rgba($elth-dark, $alpha) 0, rgba($elth-dark, $alpha) 1px, transparent 1px, transparent 9px);
+    repeating-linear-gradient(45deg, rgba($night, $alpha) 0, rgba($night, $alpha) 1px, transparent 1px, transparent 9px),
+    repeating-linear-gradient(-45deg, rgba($night, $alpha) 0, rgba($night, $alpha) 1px, transparent 1px, transparent 9px);
 }
 
-// ─── Buttons ────────────────────────────────────────────────────────────────
+// fine square grid, the light counterpart of the homepage's dark hero grid
+@mixin grid-lines($alpha: 0.05, $size: 48px) {
+  background-image:
+    linear-gradient(rgba($night, $alpha) 1px, transparent 1px),
+    linear-gradient(90deg, rgba($night, $alpha) 1px, transparent 1px);
+  background-size: $size $size;
+}
+
+// ─── Buttons (same shape as the enterprise homepage) ────────────────────────
 .btn {
-  border-radius: 4px !important;
+  border-radius: $radius-full !important;
   font-weight: $font-semibold !important;
-  letter-spacing: -0.005em;
+  font-size: 13px !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+.btnPrimary {
+  background: $violet !important;
+  color: $white !important;
+
+  &:hover { background: $violetHover !important; }
 }
 
 // ─── Chips and labels ───────────────────────────────────────────────────────
@@ -59,47 +87,65 @@ $rowTint: #f4f7f7;
     width: 7px;
     height: 7px;
     border-radius: $radius-full;
-    background: $elth-teal;
-    box-shadow: 0 0 0 3px rgba($elth-teal, 0.18);
+    background: $violet;
+    box-shadow: 0 0 0 3px rgba($violet, 0.18);
   }
 }
 
+// Halo's eyebrow: grey serif italic, no caps
 .eyebrow {
-  @include small-caps;
-  color: $elth-teal-text;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: clamp(19px, 1.6vw, 23px);
+  line-height: 1.2;
+  color: #6D6978;
 }
 
-// ─── Page hero ──────────────────────────────────────────────────────────────
+// ─── Page hero: Halo's night-to-blue opening, fading into the day grey ────
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 148px 0 $space-20;
-  background: $paper;
-  border-bottom: 1px solid $line;
+  padding: 184px 0 132px;
+  background: linear-gradient(180deg, $night 0%, #06104A 38%, $deep 62%, $blue 100%);
+  color: $white;
 
+  // starfield
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    @include crosshatch(0.08);
-    -webkit-mask-image: radial-gradient(ellipse 95% 80% at 50% 0%, black 35%, transparent 90%);
-    mask-image: radial-gradient(ellipse 95% 80% at 50% 0%, black 35%, transparent 90%);
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, rgba($white, 0.8), transparent),
+      radial-gradient(1px 1px at 27% 68%, rgba($white, 0.5), transparent),
+      radial-gradient(1.5px 1.5px at 41% 14%, rgba($white, 0.7), transparent),
+      radial-gradient(1px 1px at 58% 38%, rgba($white, 0.45), transparent),
+      radial-gradient(1px 1px at 73% 18%, rgba($white, 0.6), transparent),
+      radial-gradient(1.5px 1.5px at 88% 52%, rgba($white, 0.6), transparent),
+      radial-gradient(1px 1px at 94% 12%, rgba($white, 0.5), transparent),
+      radial-gradient(1px 1px at 6% 48%, rgba($white, 0.5), transparent);
     pointer-events: none;
   }
 
+  // violet glow up top, then the fade into the next (day) section
   &::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(360px 320px at 90% 0%, rgba($elth-teal-bg, 0.95), transparent 70%),
-      radial-gradient(300px 280px at 4% 40%, rgba($elth-purple-bg, 0.9), transparent 70%);
-    filter: blur(50px);
+      radial-gradient(640px 420px at 80% -10%, rgba(#5B4BFF, 0.35), transparent 70%),
+      linear-gradient(180deg, transparent calc(100% - 110px), $day 100%);
     pointer-events: none;
   }
 
-  @include respond-to(lg) { padding: 124px 0 $space-16; }
-  @include respond-to(md) { padding: 108px 0 $space-12; }
+  .chip { background: rgba($white, 0.06); border-color: rgba($white, 0.16); color: rgba($white, 0.85); i { background: $peri; box-shadow: 0 0 0 3px rgba($peri, 0.2); } }
+  .heroTitle { color: $white; }
+  .heroSub { color: rgba($white, 0.72); }
+  .noteItem { background: rgba($white, 0.07); border-color: rgba($white, 0.14); color: rgba($white, 0.82); svg { color: $peri; } }
+  .textLink { color: $peri; border-bottom-color: rgba($peri, 0.4); &:hover { border-bottom-color: $peri; } }
+  .stage { background: rgba($white, 0.06); border-color: rgba($white, 0.12); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6); &::before { display: none; } }
+
+  @include respond-to(lg) { padding: 160px 0 120px; }
+  @include respond-to(md) { padding: 116px 0 100px; }
 }
 
 .heroInner {
@@ -136,10 +182,10 @@ $rowTint: #f4f7f7;
 
 .heroTitle {
   font-family: $font-display;
-  font-size: clamp(38px, 5vw, 62px);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: clamp(40px, 5.4vw, 72px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   color: $text-primary;
 }
 
@@ -191,7 +237,7 @@ $rowTint: #f4f7f7;
   font-size: $text-sm;
   color: $text-secondary;
 
-  svg { color: $elth-teal-text; flex-shrink: 0; }
+  svg { color: $violet; flex-shrink: 0; }
 }
 
 .heroInnerSolo .note { justify-content: center; }
@@ -210,17 +256,18 @@ $rowTint: #f4f7f7;
   justify-content: center;
   padding: clamp(18px, 3vw, 36px);
   border-radius: 22px;
-  background: linear-gradient(160deg, $elth-teal-bg, #f3f6f8 70%);
-  border: 1px solid rgba($elth-teal-text, 0.12);
+  background: linear-gradient(160deg, $lav, #f3f6f8 70%);
+  border: 1px solid rgba($violet, 0.12);
+  box-shadow: 0 30px 60px -40px rgba($night, 0.35);
 
   &::before {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    @include crosshatch(0.05);
-    -webkit-mask-image: linear-gradient(135deg, black, transparent 70%);
-    mask-image: linear-gradient(135deg, black, transparent 70%);
+    @include grid-lines(0.06, 32px);
+    -webkit-mask-image: linear-gradient(135deg, black, transparent 75%);
+    mask-image: linear-gradient(135deg, black, transparent 75%);
     pointer-events: none;
   }
 
@@ -230,10 +277,11 @@ $rowTint: #f4f7f7;
 // ─── Section block ──────────────────────────────────────────────────────────
 .block {
   @include section-padding;
+  background: $day;            // Halo: day-grey page, white cards on top
 }
 
 .blockTint {
-  background: $paper;
+  background: $white;
   border-top: 1px solid $line;
   border-bottom: 1px solid $line;
 }
@@ -258,11 +306,11 @@ $rowTint: #f4f7f7;
 
 .blockTitle {
   font-family: $font-display;
-  font-size: clamp(28px, 3.4vw, 44px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: $text-primary;
+  font-size: clamp(30px, 3.8vw, 52px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: $night;
 }
 
 .blockIntro {
@@ -291,30 +339,31 @@ $rowTint: #f4f7f7;
   flex-direction: column;
   gap: $space-2;
 
-  &::before {
-    content: '';
-    position: absolute;
-    left: $space-6;
-    right: $space-6;
-    top: 0;
-    height: 3px;
-    border-radius: 0 0 3px 3px;
-    background: $elth-teal;
-    opacity: 0.85;
-  }
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 
-  @include respond-to(sm) {
-    padding: $space-5;
-    &::before { left: $space-5; right: $space-5; }
-  }
+  &:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -24px rgba($night, 0.3); }
+
+  @include respond-to(sm) { padding: $space-5; }
 }
 
 .cardIndex {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: $font-mono;
   font-size: 12px;
   font-weight: $font-medium;
-  color: $label;
+  color: $violet;
   margin-bottom: $space-2;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: $radius-full;
+    background: $violet;
+    box-shadow: 0 0 0 3px $lav;
+  }
 }
 
 .cardTitle {
@@ -333,7 +382,7 @@ $rowTint: #f4f7f7;
 // ─── Proof strip: a status panel ────────────────────────────────────────────
 .proof {
   background: $white;
-  padding: $space-8 0;
+  padding: 0;
   border-bottom: 1px solid $line;
 }
 
@@ -350,14 +399,14 @@ $rowTint: #f4f7f7;
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  padding: $space-3 $space-5;
+  padding: $space-6 $space-6;
   font-size: $text-sm;
   color: $text-secondary;
   line-height: $leading-snug;
 
   & + & { border-left: 1px solid $line; }
 
-  strong { display: block; color: $text-primary; font-weight: $font-semibold; font-size: $text-base; margin-bottom: 2px; }
+  strong { display: block; color: $text-primary; font-family: $font-display; font-weight: 700; font-size: $text-lg; letter-spacing: -0.01em; margin-bottom: 2px; }
 
   @include respond-to(md) {
     padding: $space-4 $space-5;
@@ -371,8 +420,8 @@ $rowTint: #f4f7f7;
   height: 8px;
   margin-top: 8px;
   border-radius: $radius-full;
-  background: $elth-teal;
-  box-shadow: 0 0 0 3px rgba($elth-teal, 0.18);
+  background: $violet;
+  box-shadow: 0 0 0 3px rgba($violet, 0.18);
 }
 
 // ─── Screen rows (screen on one side, copy on the other) ────────────────────
@@ -455,7 +504,7 @@ $rowTint: #f4f7f7;
 
 .stepNum {
   @include small-caps;
-  color: $elth-teal-text;
+  color: $violet;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -537,8 +586,8 @@ $rowTint: #f4f7f7;
     height: 20px;
     padding: 3px;
     border-radius: $radius-full;
-    background: $elth-teal-bg;
-    color: $elth-teal-text;
+    background: $lav;
+    color: $violet;
   }
 }
 
@@ -547,16 +596,16 @@ $rowTint: #f4f7f7;
   align-items: center;
   gap: $space-2;
   font-weight: $font-semibold;
-  color: $elth-teal-text;
+  color: $violet;
   text-decoration: none;
   width: fit-content;
-  border-bottom: 1px solid rgba($elth-teal-text, 0.35);
+  border-bottom: 1px solid rgba($violet, 0.35);
   padding-bottom: 2px;
 
   svg { transition: transform 0.2s ease; }
 
   &:hover {
-    border-bottom-color: $elth-teal-text;
+    border-bottom-color: $violet;
     svg { transform: translateX(3px); }
   }
 }
@@ -591,37 +640,47 @@ $rowTint: #f4f7f7;
   margin: 0;
 }
 
-// ─── Closing call to action: the original full-width teal band ─────────────
+// ─── Closing call to action: Halo's night-to-blue offer card ──────────────
 .cta {
   position: relative;
-  overflow: hidden;
-  background: $elth-teal;
-  padding: $space-16 0;
+  background: $day;
+  padding: $space-8 $space-6 104px;
 
+  @include respond-to(md) { padding: $space-6 $space-4 72px; }
+}
+
+.ctaInner {
+  max-width: 1152px;   // the container's content width
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-10;
+  padding: 56px;
+  border-radius: 12px;
+  background:
+    radial-gradient(900px 300px at 50% 120%, rgba(#4FB4FF, 0.55), transparent 70%),
+    linear-gradient(180deg, #05051C 0%, $deep 55%, $blue 100%);
+
+  // faint grid fading in from the right
   &::before {
     content: '';
     position: absolute;
     inset: 0;
     background-image:
-      repeating-linear-gradient(45deg, rgba($white, 0.12) 0, rgba($white, 0.12) 1px, transparent 1px, transparent 9px),
-      repeating-linear-gradient(-45deg, rgba($white, 0.12) 0, rgba($white, 0.12) 1px, transparent 1px, transparent 9px);
-    -webkit-mask-image: linear-gradient(90deg, transparent 40%, black);
-    mask-image: linear-gradient(90deg, transparent 40%, black);
+      linear-gradient(rgba($white, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($white, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 35%, black);
+    mask-image: linear-gradient(90deg, transparent 35%, black);
     pointer-events: none;
   }
 
-  @include respond-to(md) { padding: $space-12 0; }
-}
+  > * { position: relative; }
 
-.ctaInner {
-  @include container;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-10;
-
-  @include respond-to(lg) { flex-direction: column; align-items: flex-start; gap: $space-6; }
+  @include respond-to(lg) { flex-direction: column; align-items: flex-start; gap: $space-6; padding: 40px 28px; }
 }
 
 .ctaCopy {
@@ -647,7 +706,8 @@ $rowTint: #f4f7f7;
   height: 220px;
   translate: 0 -50%;
   border-radius: $radius-full;
-  border: 1px solid rgba($white, 0.45);
+  border: 1px solid rgba($peri, 0.35);
+  box-shadow: 0 0 0 40px rgba($peri, 0.06);
   pointer-events: none;
 
   &::after {
@@ -655,7 +715,7 @@ $rowTint: #f4f7f7;
     position: absolute;
     inset: 22px;
     border-radius: inherit;
-    border: 1px solid rgba($white, 0.3);
+    border: 1px solid rgba($peri, 0.25);
   }
 
   @include respond-to(lg) { display: none; }
@@ -666,34 +726,34 @@ $rowTint: #f4f7f7;
 .ctaTitle {
   font-family: $font-display;
   font-size: clamp(26px, 3vw, 40px);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  color: $elth-dark;   // dark ink on the teal: 8.5:1
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: $white;
 }
 
 .ctaBody {
   @include body-lg;
-  color: $elth-dark;
+  color: rgba($white, 0.7);
 
   @include respond-to(sm) { font-size: $text-base; }
 }
 
-// Outline button on the teal band: dark ink, not teal.
+// Outline button on the dark closing box.
 .ctaOutline {
-  border-color: $elth-dark !important;
-  color: $elth-dark !important;
+  border-color: rgba($white, 0.3) !important;
+  color: $white !important;
   background: transparent !important;
 
-  &:hover { background: rgba($black, 0.06) !important; }
+  &:hover { background: rgba($white, 0.06) !important; }
 }
 
 .quote {
   margin: $space-3 0 0;
   padding-left: $space-4;
-  border-left: 2px solid $elth-dark;
+  border-left: 2px solid $peri;
   font-size: $text-lg;
-  color: $elth-dark;
+  color: $white;
 
   footer { font-size: $text-sm; margin-top: $space-2; }
 }
@@ -743,7 +803,7 @@ $rowTint: #f4f7f7;
 
   h2, h3 {
     @include small-caps;
-    color: $elth-teal-text;
+    color: $violet;
   }
 
   p {
@@ -754,7 +814,7 @@ $rowTint: #f4f7f7;
     @include respond-to(sm) { font-size: $text-base; }
   }
 
-  a { color: $elth-teal-text; font-weight: $font-medium; }
+  a { color: $violet; font-weight: $font-medium; }
 
   @include respond-to(sm) { padding: $space-5; }
 }

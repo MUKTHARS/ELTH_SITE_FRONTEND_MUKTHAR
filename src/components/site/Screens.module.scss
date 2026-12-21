@@ -64,8 +64,8 @@
   width: 2.4em;
   height: 2.4em;
   border-radius: $radius-full;
-  background: $elth-teal-bg;
-  color: $elth-teal-text;
+  background: #ECEAFB;
+  color: #3719CA;
   font-weight: $font-bold;
   font-size: 0.9em;
   @include flex-center;
@@ -111,7 +111,7 @@
 
 .search {
   padding: 0.65em 0.9em;
-  border: 1.5px solid $elth-teal-text;
+  border: 1.5px solid #3719CA;
   border-radius: 0.6em;
   font-weight: $font-medium;
 }
@@ -187,11 +187,11 @@
 
 .drop {
   padding: 1.2em;
-  border: 1.5px dashed $elth-teal-text;
+  border: 1.5px dashed #3719CA;
   border-radius: 0.7em;
   text-align: center;
   color: $text-secondary;
-  background: $elth-teal-bg;
+  background: #ECEAFB;
 }
 
 .followRow {
@@ -232,7 +232,7 @@
 .phoneTop {
   display: flex;
   justify-content: center;
-  color: $elth-teal-text;
+  color: #3719CA;
 }
 
 .hello {
@@ -251,3 +251,22 @@
 }
 
 .shotImg { width: 100%; height: auto; display: block; }
+
+// Full app-window illustrations (same style as the homepage chart card)
+.art {
+  width: 100%;
+  max-width: 640px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -40px rgba(#02021E, 0.45), 0 12px 28px -18px rgba(#02021E, 0.25);
+
+  &.small { border-radius: 8px; box-shadow: 0 16px 32px -20px rgba(#02021E, 0.35); }
+}
+
+.artPhone {
+  max-width: 300px;
+  border-radius: 46px;
+  box-shadow: 0 40px 80px -36px rgba(#02021E, 0.55);
+
+  &.small { max-width: 220px; border-radius: 34px; }
+}

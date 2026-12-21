@@ -47,7 +47,7 @@ export const PATIENTS_FAQ = [
   { q: 'Is it free?', a: 'Yes, MyElth is free for patients of clinics that use Saple.' },
   { q: 'Who can see my records?', a: 'Only you, the people you add, and the clinics you allow.' },
   ...(FACTS.dataStoredInIndia ? [{ q: 'Where is my data kept?', a: 'In India.' }] : []),
-  { q: 'Can I delete my data?', a: `Yes, from the app or by writing to ${FACTS.email}.` },
+  { q: 'Can I delete my data?', a: FACTS.email ? `Yes, from the app or by writing to ${FACTS.email}.` : 'Yes, from the app.' },
 ]
 
 export const PATIENTS_FOOTNOTE = 'MyElth is not a substitute for medical advice. Always discuss your results with your doctor.'
@@ -75,10 +75,10 @@ export const TRUST_SECTIONS = [
   { title: 'Deleting data.', body: 'A patient can ask for their data to be deleted, from the app or by email. We record every deletion so we can show it was done.' },
   { title: 'ABDM.', body: abdm },
   { title: 'DPDP Act.', body: 'We are building to the Digital Personal Data Protection Act and its rules, which apply in full from May 2027.' },
-  {
+  ...(SECURITY_EMAIL ? [{
     title: 'Reporting a problem.',
     body: `Write to ${SECURITY_EMAIL}${FACTS.securityReplyTime ? ` and we reply within ${FACTS.securityReplyTime}` : ''}.`,
-  },
+  }] : []),
 ]
 
 // ─── About ──────────────────────────────────────────────────────────────────

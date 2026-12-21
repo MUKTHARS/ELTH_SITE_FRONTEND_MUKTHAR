@@ -46,8 +46,7 @@ export default function AboutPage() {
       <Block title="Company details" tone="tint" narrow>
         <p className={siteStyles.bodyText}>
           {details}
-          <br />
-          <a href={`mailto:${siteConfig.email}`} className={siteStyles.textLink}>{siteConfig.email}</a>
+          {siteConfig.email && <><br /><a href={`mailto:${siteConfig.email}`} className={siteStyles.textLink}>{siteConfig.email}</a></>}
         </p>
       </Block>
     </>

@@ -1,0 +1,223 @@
+@use '@styles/variables' as *;
+@use '@styles/mixins' as *;
+
+$lineDark: rgba($white, 0.1);
+// Halo theme
+$night:  #02021E;
+$violet: #3719CA;
+$violetHover: #4A2EE0;
+$peri:   #A9B8FF;
+$lav:    #ECEAFB;
+
+// Fixed so the pages' own hero padding (built for a floating header) still works.
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+// ─── Utility bar ────────────────────────────────────────────────────────────
+.util {
+  background: $night;
+  color: rgba($white, 0.65);
+  font-size: 13px;
+  max-height: 38px;
+  overflow: hidden;
+  transition: max-height 0.25s ease, background 0.3s ease;
+
+  b { color: $white; font-weight: $font-semibold; }
+  a { color: $peri; text-decoration: none; &:hover { text-decoration: underline; } }
+
+  .scrolled & { max-height: 0; }
+  .top & { background: transparent; }
+
+  @include respond-to(md) { display: none; }
+}
+
+.utilInner {
+  @include container;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 38px;
+  gap: 24px;
+}
+
+.utilRight { display: flex; gap: 22px; white-space: nowrap; @include respond-to(lg) { display: none; } }
+
+// ─── Main bar ───────────────────────────────────────────────────────────────
+.bar {
+  background: rgba($night, 0.82);
+  transition: background 0.3s ease, border-color 0.3s ease;
+
+  .top & { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid $lineDark;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  height: 68px;
+  gap: 36px;
+
+  @include respond-to(md) { height: 60px; }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $white;
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+
+  svg { flex-shrink: 0; }
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+
+  @include respond-to(lg) { display: none; }
+}
+
+.item { position: relative; }
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: rgba($white, 0.78);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: $font-medium;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+
+  &:hover, &[aria-expanded='true'] { color: $white; background: rgba($white, 0.06); }
+}
+
+.chev { font-size: 11px; opacity: 0.6; }
+
+.mega {
+  position: absolute;
+  top: 100%;
+  left: -12px;
+  width: 560px;
+  margin-top: 0;
+  padding: 14px;
+  // invisible bridge so the menu stays open while the pointer moves down
+  border-top: 10px solid transparent;
+  background: $white padding-box;
+  border-radius: 14px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.megaWide { width: 600px; }
+
+.megaLink {
+  display: block;
+  padding: 14px;
+  border-radius: 10px;
+  color: $night;
+  text-decoration: none;
+
+  &:hover { background: #F5F5F7; }
+
+  b { display: block; font-family: $font-display; font-size: 16px; margin-bottom: 2px; }
+  span:last-child { font-size: 13px; line-height: 1.5; color: #6D6978; }
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: $font-semibold;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+  margin-bottom: 8px;
+}
+
+.tagDoc { background: $lav; color: $violet; }
+.tagMy  { background: #EEF1FD; color: #1E4FD8; }
+
+// ─── Actions ────────────────────────────────────────────────────────────────
+.actions { display: flex; gap: 10px; align-items: center; margin-left: auto; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: $radius-full;
+  border: 1px solid transparent;
+  font-size: 12.5px;
+  font-weight: $font-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+// Halo's pill: label plus a round icon disc on the right
+.btnTeal {
+  padding-right: 5px;
+  background: $violet;
+  color: $white;
+
+  &::after {
+    content: '↗';
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: $white;
+    color: $violet;
+    font-size: 14px;
+    letter-spacing: 0;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover { background: $violetHover; &::after { transform: rotate(45deg); } }
+}
+.btnGhost {
+  border-color: rgba($white, 0.25);
+  color: $white;
+  &:hover { background: rgba($white, 0.06); }
+  @include respond-to(md) { display: none; }
+}
+
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba($white, 0.2);
+  border-radius: $radius-full;
+  background: none;
+  color: $white;
+  cursor: pointer;
+
+  @include respond-to(lg) { display: inline-flex; }
+}

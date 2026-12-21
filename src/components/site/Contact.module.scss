@@ -24,7 +24,7 @@
   > * { padding: $space-4 $space-5; }
   > * + * { border-top: 1px solid rgba($elth-dark, 0.1); }
 
-  a { color: $elth-teal-text; font-weight: $font-semibold; }
+  a { color: #3719CA; font-weight: $font-semibold; }
 }
 
 .form {
@@ -43,7 +43,7 @@
     top: 0;
     height: 3px;
     border-radius: 0 0 3px 3px;
-    background: $elth-teal;
+    background: #3719CA;
   }
   display: flex;
   flex-direction: column;
@@ -103,7 +103,7 @@
   color: $text-primary;
 
   &:focus-visible {
-    outline: 2px solid $elth-teal-text;
+    outline: 2px solid #3719CA;
     outline-offset: 2px;
   }
 }
@@ -120,12 +120,12 @@
 .notice {
   font-size: $text-sm;
   color: $text-primary;
-  background: $elth-teal-bg;
+  background: #ECEAFB;
   padding: $space-3 $space-4;
   border-radius: $radius-sm;
   margin: 0;
 
-  a { color: $elth-teal-text; font-weight: $font-medium; }
+  a { color: #3719CA; font-weight: $font-medium; }
 }
 
 .done {

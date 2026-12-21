@@ -15,7 +15,7 @@ function isExternal(href: string) {
 
 export function PrimaryButton({ label, href }: Cta) {
   return (
-    <Button asChild size="lg" className={`bg-black hover:bg-black/90 ${styles.btn}`}>
+    <Button asChild size="lg" className={`${styles.btn} ${styles.btnPrimary}`}>
       {isExternal(href) ? <a href={href}>{label}</a> : <Link href={href}>{label}</Link>}
     </Button>
   )

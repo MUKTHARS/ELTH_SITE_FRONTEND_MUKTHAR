@@ -10,10 +10,10 @@ export default function Footer() {
         <div className={styles.brand}>
           <span className={styles.logo}>{siteConfig.name}</span>
           <p className={styles.tagline}>{siteConfig.tagline}</p>
+          <p className={styles.tagline}>ElthDoc · MyElth — by Saple AI</p>
           <p className={styles.built}>
             {siteConfig.company} · {siteConfig.city}
-            <br />
-            <a href={`mailto:${siteConfig.email}`} className={styles.link}>{siteConfig.email}</a>
+            {siteConfig.email && <><br /><a href={`mailto:${siteConfig.email}`} className={styles.link}>{siteConfig.email}</a></>}
           </p>
         </div>
 

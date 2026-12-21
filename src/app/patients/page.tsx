@@ -29,7 +29,7 @@ export default function PatientsPage() {
             {hasWeb && <PrimaryButton label="Open MyElth" href={FACTS.myElthWebUrl!} />}
             {hasStores && <StoreButtons />}
             {!hasWeb && !hasStores && <TextLink label="Ask us about MyElth" href={ROUTES.CONTACT} />}
-            <TextLink label="See the MyElth story" href={ROUTES.MYELTH_STORY} />
+            {/* <TextLink label="See the MyElth story" href={ROUTES.MYELTH_STORY} /> */}
           </>
         }
         visual={<ProductScreen screen="myelthHome" />}
