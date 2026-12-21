@@ -20,7 +20,7 @@ export default function ContactPage() {
           <div className={styles.aside}>
             {FACTS.email && <a href={`mailto:${FACTS.email}`}>{FACTS.email}</a>}
             {FACTS.whatsappNumber && <span>WhatsApp {FACTS.whatsappNumber}</span>}
-            <span>Bengaluru</span>
+            {/* <span>Bengaluru</span> */}
           </div>
           <ContactForm />
         </div>
