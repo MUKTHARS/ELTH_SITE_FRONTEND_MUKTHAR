@@ -67,6 +67,7 @@ $lav:    #ECEAFB;
   gap: 36px;
 
   @include respond-to(md) { height: 60px; }
+  @include respond-to(xs) { gap: 8px; padding: 0 8px 0 12px; }
 }
 
 .logo {
@@ -81,6 +82,8 @@ $lav:    #ECEAFB;
   white-space: nowrap;
 
   svg { flex-shrink: 0; }
+
+  @include respond-to(xs) { gap: 6px; font-size: 18px; }
 }
 
 .nav {
@@ -176,6 +179,14 @@ $lav:    #ECEAFB;
   text-decoration: none;
   white-space: nowrap;
   transition: background 0.2s ease;
+
+  @include respond-to(xs) {
+    height: 38px;
+    gap: 6px;
+    padding-left: 12px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
 }
 
 // Halo's pill: label plus a round icon disc on the right
@@ -183,6 +194,8 @@ $lav:    #ECEAFB;
   padding-right: 5px;
   background: $violet;
   color: $white;
+
+  @include respond-to(xs) { padding-right: 4px; }
 
   &::after {
     content: '↗';
@@ -196,6 +209,8 @@ $lav:    #ECEAFB;
     font-size: 14px;
     letter-spacing: 0;
     transition: transform 0.25s ease;
+
+    @include respond-to(xs) { width: 26px; height: 26px; }
   }
 
   &:hover { background: $violetHover; &::after { transform: rotate(45deg); } }
@@ -220,4 +235,5 @@ $lav:    #ECEAFB;
   cursor: pointer;
 
   @include respond-to(lg) { display: inline-flex; }
+  @include respond-to(xs) { width: 36px; height: 36px; }
 }

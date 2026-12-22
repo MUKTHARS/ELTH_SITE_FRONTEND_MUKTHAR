@@ -257,6 +257,8 @@ $ease:   cubic-bezier(0.22, 1, 0.36, 1);
   background: linear-gradient(180deg, $night 0%, $deep 16%, $blue 34%, $blue2 46%, #7FA2EE 62%, $sky 78%, $day 92%);
   padding: 0 0 120px;
   color: $white;
+
+  @include respond-to(md) { padding-top: 64px; }
 }
 
 .preview {
